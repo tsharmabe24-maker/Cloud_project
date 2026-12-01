@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Technician Dashboard</title>
+
+    <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <script
+            src="{{ url_for('static', filename='script.js') }}"
+            defer
+    ></script>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div>
+        <h1>Server Room Monitoring</h1>
+        <p>Technician Dashboard</p>
+    </div>
+
+    <a class="logout-button" href="{{ url_for('logout') }}">
+        Logout
+    </a>
+</header>
+
+
+<main class="dashboard-container">
+
+    <section class="page-heading">
+        <h2>Incident Management</h2>
+
+        <p>
+            Review environmental alerts, acknowledge incidents
+            and record maintenance work.
+        </p>
+    </section>
+
+
+    <!-- Flask success and error messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+        <div
+                class="flash-message {{ category }}"
+                data-flash-category="{{ category }}"
+        >
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+
+    <!-- Incident list -->
+
+    {% if incidents %}
+
+    {% for incident in incidents %}
+
+    {% set device_id = incident.get("device_id", "UnknownDevice") %}
+    {% set incident_type = incident.get("type", "ENVIRONMENTAL_ALERT") %}
+    {% set severity = incident.get("severity", "WARNING") %}
+    {% set value = incident.get("value", "N/A") %}
+    {% set threshold = incident.get("threshold", "N/A") %}
+    {% set message = incident.get("message", "Environmental threshold exceeded.") %}
+
+    <article class="incident-card">
+
+        <h2>
+            {{ device_id }} — {{ severity }}
+        </h2>
+
+        <div class="incident-details">
+
+            <p>
+                <strong>Device:</strong>
+                {{ device_id }}
+            </p>
+
+            <p>
+                <strong>Alert Type:</strong>
+                {{ incident_type }}
+            </p>
+
+            <p>
+                <strong>Reading:</strong>
+                {{ value }}
+            </p>
+
+            <p>
+                <strong>Threshold:</strong>
+                {{ threshold }}
+            </p>
+
+            <p>
+                <strong>Message:</strong>
+                {{ message }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="severity-badge {{ severity|lower }}">
+                            {{ severity }}
+                        </span>
+            </p>
+
+        </div>
+
+
+        <!-- Maintenance report display -->
+
+        <section class="maintenance-report-display">
+
+            <h3>Maintenance Report</h3>
+
+            {% if incident.get("maintenance_report") %}
+            <p>
+                {{ incident.get("maintenance_report") }}
+            </p>
+            {% else %}
+            <p>No maintenance report submitted yet.</p>
+            {% endif %}
+
+        </section>
+
+
+        <!-- Acknowledge form -->
+
+        <form
+                method="POST"
+                action="{{ url_for('technician_action') }}"
+                class="technician-action-form"
+        >
+
+            <input
+                    type="hidden"
+                    name="action"
+                    value="ACKNOWLEDGE"
+            >
+
+            <input
+                    type="hidden"
+                    name="device_id"
+                    value="{{ device_id }}"
+            >
+
+            <button type="submit" class="primary-button">
+                Acknowledge Incident
+            </button>
+
+        </form>
+
+
+        <!-- Maintenance report form -->
+
+        <form
+                method="POST"
+                action="{{ url_for('technician_action') }}"
+                class="technician-action-form"
+        >
+
+            <input
+                    type="hidden"
+                    name="action"
+                    value="SUBMIT_REPORT"
+            >
+
+            <input
+                    type="hidden"
+                    name="device_id"
+                    value="{{ device_id }}"
+            >
+
+            <label for="report-{{ loop.index }}">
+                Maintenance report
+            </label>
+
+            <textarea
+                    id="report-{{ loop.index }}"
+                    name="report"
+                    rows="5"
+                    placeholder="Describe your inspection and maintenance work..."
+                    data-draft-key="technician_report_{{ device_id }}_{{ incident_type }}"
+            ></textarea>
+
+            <button type="submit" class="primary-button">
+                Submit Report
+            </button>
+
+        </form>
+
+
+        <!-- Resolution form -->
+
+        <form
+                method="POST"
+                action="{{ url_for('technician_action') }}"
+                class="technician-action-form"
+        >
+
+            <input
+                    type="hidden"
+                    name="action"
+                    value="RESOLVE"
+            >
+
+            <input
+                    type="hidden"
+                    name="device_id"
+                    value="{{ device_id }}"
+            >
+
+            <label for="resolution-{{ loop.index }}">
+                Resolution note
+            </label>
+
+            <textarea
+                    id="resolution-{{ loop.index }}"
+                    name="resolution_note"
+                    rows="4"
+                    placeholder="Describe how the issue was resolved..."
+                    data-draft-key="technician_resolution_{{ device_id }}_{{ incident_type }}"
+            ></textarea>
+
+            <button type="submit" class="primary-button">
+                Resolve Incident
+            </button>
+
+        </form>
+
+    </article>
+
+    {% endfor %}
+
+    {% else %}
+
+    <section class="no-incidents">
+        <h3>No active incidents</h3>
+
+        <p>
+            No environmental alerts are currently available.
+        </p>
+    </section>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+.logout-button {
+    background: #dc2626;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.dashboard {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto;
+}
+
+.dashboard > h2 {
+    margin-bottom: 22px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 5px solid #2563eb;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.normal {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.critical {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.incident-card {
+    border-left: 5px solid #dc2626;
+    background: #fffafa;
+    padding: 20px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+.incident-card h3 {
+    margin-bottom: 15px;
+}
+
+.incident-card p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.report-section {
+    background: #f8fafc;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 7px;
+}
+
+.login-container {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    margin: 100px auto;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.login-container h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.login-container p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.login-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.login-container select,
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.login-container select {
+    border: 1px solid #cbd5e1;
+}
+
+.login-container button {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background: #1e40af;
+}
+
+.error {
+    color: #dc2626;
+}
+
+@media (max-width: 650px) {
+    .dashboard {
+        width: 95%;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+
+
+.incident-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.incident-actions form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.incident-actions label {
+    font-weight: 600;
+}
+
+.incident-actions textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.incident-actions button {
+    width: fit-content;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.incident-actions button:hover {
+    background: #1d4ed8;
+}
+
+.incident-actions .resolve-button {
+    background: #dc2626;
+}
+
+.incident-actions .resolve-button:hover {
+    background: #b91c1c;
+}
+
+.flash-message {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.flash-message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.flash-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Scrollable dashboard tables */
+.table-container {
+    max-height: 350px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+/* Keep table headings visible while scrolling */
+.table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f1f4f8;
+}
+
+/* Ensure tables use the available width */
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Technician dashboard layout */
+
+.dashboard-header {
+    background: #192955;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+}
+
+.dashboard-header p {
+    margin: 8px 0 0;
+}
+
+.logout-button {
+    background: #dc2626;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.page-heading {
+    margin-bottom: 20px;
+}
+
+.incident-card {
+    background: #fffafa;
+    border-left: 6px solid #dc2626;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.incident-details p {
+    margin: 12px 0;
+}
+
+.severity-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.maintenance-report-display {
+    background: #f3f6fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.technician-action-form {
+    margin: 20px 0;
+}
+
+.technician-action-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.technician-action-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font: inherit;
+    margin-bottom: 14px;
+    resize: vertical;
+}
+
+.primary-button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #1d4ed8;
+}
+
+.flash-message {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.flash-message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.flash-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.no-incidents {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+    .dashboard-header {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .incident-card {
+        padding: 18px;
+    }
+}
